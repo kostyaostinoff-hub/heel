@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<? include_once('../php-templates/head.php') ?>
+<body>
+<? include_once('../php-templates/header.php') ?>
+<main>
+	<article class="wrapper">
+		<? include_once('../php-templates/advantages.php') ?>
+		<section>
+			<div>
+				<h1 class="title">Изготовление Штампов</h1>
+				<p>Если Вы хотите изготовить ДУБЛИКАТ (копию) штампа по оттиску (скану, фото) – перейдите по <a
+						href="/stamp/shtamps-po-ottisku.php">этой ссылке</a></p>
+			</div>
+			<form action="/form-handler.php" enctype="multipart/form-data" method="post">
+				<?
+				$info_text = 'Пожалуйста, дождитесь полной загрузки для взаимодействия с формой!';
+				include('../php-templates/form/info.php');
+
+				?>
+				<fieldset>
+					<legend>Оформление заказа</legend>
+					<div>
+						Тут будет поле ввода текста и выбор размера штампа
+					</div>
+				        <div class="input_longtext">
+				                <label for="stamp_size" class="required">Размер штампа</label>
+				                <select required name="stamp_size" id="stamp_size">
+				                        <option value="26х10 мм">26х10 мм
+				                        </option>
+				                        <option value="38х14 мм">38х14 мм
+				                        </option>
+				                        <option value="17х46 мм">17х46 мм
+				                        </option>
+				                        <option value="23х40 мм">23х40мм
+				                        </option>
+				                        <option value="39х59 мм">39х59 мм
+				                        </option>
+				                        <option value="37х75 мм">37х75 мм
+							</option>
+				                </select>
+				        </div>
+
+				        <div class="input_longtext">
+				                <label for="stamp_text">Текст штампа</label>
+				                <textarea name="stamp_text" id="stamp_text" rows="4"></textarea>
+				        </div>
+
+					<div class="input_longtext">
+						<label for="stamp_border">
+						    Рамка вокруг штампа
+						</label>
+						<input type="checkbox" name="stamp_border" id="stamp_border">
+					</div>
+
+					<table id="generateStamp">
+						<tbody>
+						<tr>
+							<td id="widht_stamp">Width</td>
+							<td></td>
+						</tr>
+						<tr>
+							<td class="stamp_img"><img src="https://xn-----6kcbbzq4dzae7cg4d.xn--p1ai/media/img/osnastki/faksimile_and_stamp_po_ottisk/f_a_s_auto.jpg?date=20200201" alt=""></td>
+							<td id="height_stamp">Height</td>
+						</tr>
+						</tbody>
+					</table>
+					<div>
+						<button id="generateStampBtn">Сгенерировать штамп</button>
+					</div>
+					<input type="hidden" name="hidden_img_src" id=hidden_img_src>
+					<? include_once('../php-templates/form/time_to_make.php') ?>
+					<? include_once('../php-templates/form/colors.php') ?>
+					<? include_once('../php-templates/form/files.php')?>
+					<? include_once('../php-templates/form/outputItems.php')?>
+					<fieldset>
+						<legend>Выберите оснастку</legend>
+						<div class="item_container osnastka_container no_price">
+							<?
+							$auto = [
+								'f_a_s_auto',
+								'f_a_s_standart',
+								'f_a_s_without',
+							];
+							outputItem('osnastka', $auto);
+							?>
+						</div>
+					</fieldset>
+					<? include_once('../php-templates/form/pay_and_delivery.php') ?>
+				</fieldset>
+
+			</form>
+		</section>
+	</article>
+</main>
+<? include_once('../php-templates/footer.php') ?>
+</body>
+</html>
